@@ -1,6 +1,7 @@
 snippet coding
     //! author: n685
     //! date: `strftime('%c')`
+    //! https://github.com/nhuang685/algo_lib https://github.com/nhuang685/source-builder
 
     use algo_lib::input::UnsafeScanner;
     use std::io;
@@ -18,6 +19,7 @@ snippet coding
 snippet tcoding
     //! author: n685
     //! date: `strftime('%c')`
+    //! https://github.com/nhuang685/algo_lib https://github.com/nhuang685/source-builder
 
     use algo_lib::input::UnsafeScanner;
     use std::io;
@@ -41,3 +43,12 @@ snippet tcoding
         let mut out = BufWriter::new(io::stdout().lock());
         solve(&mut scan, &mut out);
     }
+
+snippet recfunc
+    struct ${1:RS}<'a> {
+        $2
+    }
+    fn ${3:dfs}($4st: &mut ${1:RS}) {
+
+    }
+    ${3:dfs}($5&mut ${1:RS} {$6});

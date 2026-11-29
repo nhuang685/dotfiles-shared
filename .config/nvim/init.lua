@@ -1105,12 +1105,21 @@ do
         end,
     })
 
+    local is_mac = vim.uv.os_uname().sysname == 'Darwin'
     -- Enable the following language servers
     --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
     --  See `:help lsp-config` for information about keys and how to configure
     ---@type table<string, vim.lsp.Config>
     local servers = {
-        clangd = {},
+        clangd = {
+            cmd = {
+                is_mac and '/opt/homebrew/opt/llvm/bin/clangd' or 'clangd',
+
+                is_mac
+                        and '--query-driver=/opt/homebrew/bin/g++-*,/opt/homebrew/Cellar/gcc*/**/bin/g++-*,/usr/bin/clang++'
+                    or '--query-driver=/usr/bin/g++,/usr/bin/g++-*,/usr/bin/gcc,/usr/bin/clang++',
+            },
+        },
         -- gopls = {},
         -- basedpyright = {
         --     settings = {
@@ -1130,7 +1139,8 @@ do
         --         },
         --     },
         -- },
-        pyright = {},
+        -- pyright = {},
+        ty = {},
         -- rust_analyzer = {
         --     settings = {
         --         ['rust-analyzer'] = {
