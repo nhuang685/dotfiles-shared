@@ -5,7 +5,7 @@
 A starting point for Neovim that is:
 
 * Small
-* Single-file
+* Organized into Lua modules
 * Completely Documented
 
 **NOT** a Neovim distribution, but instead a starting point for your configuration.
@@ -35,7 +35,7 @@ External Requirements:
 - [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md#installation)
 - Clipboard tool (xclip/xsel/win32yank or other depending on the platform)
 - A [Nerd Font](https://www.nerdfonts.com/): optional, provides various icons
-  - if you have it set `vim.g.have_nerd_font` in `init.lua` to true
+  - if you have it set `vim.g.have_nerd_font` in `lua/config/options.lua` to true
 - Emoji fonts (Ubuntu only, and only if you want emoji!) `sudo apt install fonts-noto-color-emoji`
 - Language Setup:
   - If you want to write Typescript, you need `npm`
@@ -116,11 +116,16 @@ That's it! `vim.pack` will install all the plugins from your config. Use
 `:lua vim.pack.update()` to fetch updates (`:write` applies updates, `:quit`
 cancels them).
 
-#### Read The Friendly Documentation
+#### Configuration Layout
 
-Read through the `init.lua` file in your configuration folder for more
-information about extending and exploring Neovim. That also includes
-examples of adding popularly requested plugins.
+[`init.lua`](init.lua) loads the editor and plugin modules.
+[`lua/config/`](lua/config/) holds editor options, keymaps, autocommands, and
+`vim.pack` build hooks. [`lua/config/plugins/`](lua/config/plugins/) holds
+plugin setup by feature, including Telescope, LSP, formatting, completion,
+and Treesitter. [`lua/config/plugins/init.lua`](lua/config/plugins/init.lua)
+loads the existing modules in order, then loads any additional Lua files in
+that directory. Filetype-specific settings live in
+[`after/ftplugin/`](after/ftplugin/).
 
 > [!NOTE]
 > For more information about a particular plugin check its repository's documentation.
@@ -150,16 +155,6 @@ examples of adding popularly requested plugins.
 * What if I want to "uninstall" this configuration:
   * Remove your config directory and local data directory (for example,
     `~/.config/nvim` and `~/.local/share/nvim`).
-* Why is the kickstart `init.lua` a single file? Wouldn't it make sense to split it into multiple files?
-  * The main purpose of kickstart is to serve as a teaching tool and a reference
-    configuration that someone can easily use to `git clone` as a basis for their own.
-    As you progress in learning Neovim and Lua, you might consider splitting `init.lua`
-    into smaller parts. A fork of kickstart that does this while maintaining the
-    same functionality is available here:
-    * [kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim)
-  * Discussions on this topic can be found here:
-    * [Restructure the configuration](https://github.com/nvim-lua/kickstart.nvim/issues/218)
-    * [Reorganize init.lua into a multi-file setup](https://github.com/nvim-lua/kickstart.nvim/pull/473)
 
 ### Install Recipes
 
@@ -175,17 +170,17 @@ If `make` is unavailable, the plugin is skipped.
 
 Recommended: install `make` (see the chocolatey section below).
 
-If you want a CMake-only setup, customize `init.lua` in two places:
+If you want a CMake-only setup, customize these two modules.
 
-1. Include `telescope-fzf-native.nvim` when `cmake` is available:
+1. In `lua/config/plugins/telescope.lua`, include `telescope-fzf-native.nvim` when `cmake` is available:
 
 ```lua
 if vim.fn.executable 'make' == 1 or vim.fn.executable 'cmake' == 1 then
-  table.insert(plugins, gh 'nvim-telescope/telescope-fzf-native.nvim')
+  table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim')
 end
 ```
 
-2. In the `PackChanged` hook, use CMake when `make` is unavailable:
+2. In the `PackChanged` hook in `lua/config/pack.lua`, use CMake when `make` is unavailable:
 
 ```lua
 if name == 'telescope-fzf-native.nvim' then
