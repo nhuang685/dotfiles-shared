@@ -54,151 +54,24 @@ require('which-key').setup {
     },
 }
 
--- [[ Colorscheme ]]
--- You can easily change to a different colorscheme.
--- Change the name of the colorscheme plugin below, and then
--- change the command under that to load whatever the name of that colorscheme is.
---
--- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
--- vim.pack.add { gh 'folke/tokyonight.nvim' }
--- vim.pack.add { gh 'EdenEast/nightfox.nvim' }
-vim.pack.add { { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' } }
+-- Select a theme module from lua/config/colorschemes/.
+-- local colorscheme = 'monokai-pro'
+local colorscheme = 'monokai-pro-light-clion'
+-- local colorscheme = 'catppuccin'
+
+-- Keep Catppuccin available via :colorscheme when another theme starts up.
+require 'config.colorschemes.catppuccin'
 vim.pack.add { gh 'nvim-lualine/lualine.nvim' }
--- vim.pack.add { gh 'neanias/everforest-nvim' }
-vim.pack.add { gh 'loctvl842/monokai-pro.nvim' }
----@diagnostic disable-next-line: missing-fields
--- require('tokyonight').setup {
---   styles = {
---     comments = { italic = false }, -- Disable italics in comments
---   },
--- }
--- require('nightfox').setup {
---   styles = {
---     comments = 'italic',
---     functions = 'bold',
---     keywords = 'italic',
---   },
--- }
--- local editor_bg = '#F9F4F2'
--- local tree_bg = '#ECE7E5'
--- require('catppuccin').setup {
--- float = {
---   transparent = true,
---   solid = false,
--- },
--- styles = {
---   keywords = { 'italic' },
---   functions = { 'bold' },
---   loops = { 'italic' },
--- },
--- color_overrides = {
---   latte = {
---     base = editor_bg, -- main editor background
---     mantle = tree_bg, -- common sidebar-ish background
---     crust = tree_bg,
---   },
--- },
---
--- highlight_overrides = {
---   latte = function(colors)
---     return {
---       -- Text editor area
---       Normal = { bg = editor_bg },
---       NormalNC = { bg = editor_bg },
---       SignColumn = { bg = editor_bg },
---       LineNr = { bg = editor_bg },
---       CursorLineNr = { bg = editor_bg },
---
---       -- nvim-tree file tree
---       NvimTreeNormal = { bg = tree_bg },
---       NvimTreeNormalNC = { bg = tree_bg },
---       NvimTreeEndOfBuffer = { bg = tree_bg },
---       NvimTreeWinSeparator = { bg = tree_bg, fg = tree_bg },
---
---       -- neo-tree file tree
---       NeoTreeNormal = { bg = tree_bg },
---       NeoTreeNormalNC = { bg = tree_bg },
---       NeoTreeEndOfBuffer = { bg = tree_bg },
---       NeoTreeWinSeparator = { bg = tree_bg, fg = tree_bg },
---     }
---   end,
--- },
--- }
-require('monokai-pro').setup {
-    filter = 'light',
-    styles = {
-        keyword = { italic = true },
-        type = { italic = false },
-    },
-    override = function(scheme)
-        local unused = {
-            fg = scheme.base.dimmed3,
-            italic = true,
-        }
-        return {
-            -- Tree-sitter function groups
-            ['@function'] = { fg = scheme.base.green, bold = true },
-            ['@function.call'] = { fg = scheme.base.green, bold = true },
-            ['@function.method'] = { fg = scheme.base.green, bold = true },
-            ['@function.method.call'] = { fg = scheme.base.green, bold = true },
-            ['@function.builtin'] = { fg = scheme.base.green, bold = true },
-            ['@function.macro'] = { fg = scheme.base.green, bold = true },
-            ['@keyword.repeat'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.repeat.cpp'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.conditional'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.conditional.cpp'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.return'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.return.cpp'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.operator'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.operator.cpp'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.function.lua'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.import'] = { fg = scheme.base.red, italic = true },
-            ['@keyword.import.python'] = { fg = scheme.base.red, italic = true },
-            ['@lsp.typemod.variable.defaultLibrary.cpp'] = { fg = scheme.base.white },
-            -- ['@lsp.typemod.variable.mutable.rust'] = { underline = true },
-            ['@lsp.mod.mutable'] = { underline = true },
+local theme = require('config.colorschemes.' .. colorscheme)
+if theme.setup then theme.setup() end
 
-            -- Legacy Vim syntax groups, useful as fallback
-            Function = { fg = scheme.base.green, bold = true },
-            NormalFloat = {
-                bg = scheme.base.black,
-                fg = scheme.editor.foreground,
-            },
-
-            FloatBorder = {
-                bg = scheme.editor.background,
-                fg = scheme.base.dimmed3,
-            },
-            LspInlayHint = {
-                bg = scheme.base.black,
-            },
-            -- Neovim diagnostic highlight for unused / unnecessary code
-            DiagnosticUnnecessary = unused,
-            -- LSP semantic token unused modifiers, useful with clangd if emitted
-            ['@lsp.mod.unused'] = unused,
-            ['@lsp.mod.unused.cpp'] = unused,
-
-            -- More specific semantic-token forms
-            ['@lsp.typemod.variable.unused'] = unused,
-            ['@lsp.typemod.variable.unused.cpp'] = unused,
-            ['@lsp.typemod.parameter.unused'] = unused,
-            ['@lsp.typemod.parameter.unused.cpp'] = unused,
-        }
-    end,
-}
 require('lualine').setup {
     options = {
         theme = 'auto',
     },
 }
 
--- Load the colorscheme here.
--- Like many other themes, this one has different styles, and you could load
--- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
--- vim.cmd.colorscheme 'catppuccin-latte'
-vim.cmd.colorscheme 'monokai-pro-light'
--- vim.cmd.colorscheme 'dawnfox'
--- vim.cmd.colorscheme 'everforest'
+vim.cmd.colorscheme(theme.name)
 
 -- Highlight todo, notes, etc in comments
 vim.pack.add { gh 'folke/todo-comments.nvim' }

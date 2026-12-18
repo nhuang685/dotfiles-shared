@@ -127,6 +127,10 @@ loads the existing modules in order, then loads any additional Lua files in
 that directory. Filetype-specific settings live in
 [`after/ftplugin/`](after/ftplugin/).
 
+[`lua/config/colorschemes/`](lua/config/colorschemes/) has one file per theme.
+Change `colorscheme` in [`lua/config/plugins/ui.lua`](lua/config/plugins/ui.lua)
+to select the theme at startup.
+
 > [!NOTE]
 > For more information about a particular plugin check its repository's documentation.
 
